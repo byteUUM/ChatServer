@@ -1,0 +1,4 @@
+[2025-09-28 16:23:39.747] [default-logger] [debug] [test.cc:14]hello linux
+[2025-09-28 16:23:39.747] [default-logger] [info] [test.cc:15]hello info
+[2025-09-28 16:23:39.747] [default-logger] [warning] [test.cc:16]hello warn
+[2025-09-28 16:23:39.747] [default-logger] [error] [test.cc:17]hello err
