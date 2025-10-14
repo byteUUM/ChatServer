@@ -5,19 +5,19 @@
 #include <etcd/Value.hpp>
 #include <etcd/SyncClient.hpp>
 #include <memory>
-#include <funtional>
+#include <functional>
 class Registry
 {
 public:
     Registry(const std::string& host)
-    :_client(shared_make<etcd::Client>(host))
+    :_client(std::make_shared<etcd::Client>(host))
     ,_keep_alive(_client->leasekeepalive(3).get())
-    ,_lease_id(_keep_alive->Lease());
+    ,_lease_id(_keep_alive->Lease())
     {}
     bool registry(const std::string& key,const std::string& val)
     {
         auto rsp = _client->put(key,val,_lease_id,true).get();
-        if(rsp->is_ok()==false)
+        if(rsp.is_ok()==false)
         {
             //替换为日志输出更为适宜
             std::cout<<key<<": "<<val<<"注册失败"<<std::endl;
@@ -27,7 +27,7 @@ public:
     }
     ~Registry()
     {
-        _client.Cancel();
+        _client->Cancel();
     }
 private:
     std::shared_ptr<etcd::Client> _client;
@@ -37,29 +37,29 @@ private:
 class Discovery
 {
 public:
-    using NotifyCallback = funtional<void(std::string,std::string)>;
+    using NotifyCallback = std::function<void(std::string,std::string)>;
     Discovery(const std::string& host
         ,const std::string& basedir
-        ,const NotifyCallback& put_cd
-        ,const NotifyCallback& del_cd)
+        ,const NotifyCallback& put_cb
+        ,const NotifyCallback& del_cb)
     :
-    _client(shared_make<etcd::Client>(host))
+    _client(std::make_shared<etcd::Client>(host))
     ,_put_cb(put_cb)
     ,_del_cb(del_cb)
     {
-        auto rsp = _client->ls(basedir);
+        auto rsp = _client->ls(basedir).get();
         if(rsp.is_ok()==false)
         {
-            std::cout<<"获取数据失败 "<<resp.error_message()<<std::endl;
+            std::cout<<"获取数据失败 "<<rsp.error_message()<<std::endl;
         }
-        int sz = rsp.keys.size();
+        int sz = rsp.keys().size();
         for(int i=0;i<sz;i++)
         {
-            if(_get_cb)
-                _get_cb(rsp.key(i),rsp.value(i).as_string());
+            if(_del_cb)
+                _put_cb(rsp.key(i),rsp.value(i).as_string());
         }
-        _watcher = shared_make<etcd::Watcher>(*_client,basedir
-            ,std::bind(&Discovery::callback,this, td::placeholders::_1),true);
+        _watcher = std::make_shared<etcd::Watcher>(*_client,basedir
+            ,std::bind(&Discovery::callback,this, std::placeholders::_1),true);
     }
     void callback(const etcd::Response& rsp)
     {
