@@ -1,0 +1,110 @@
+﻿客户端通过网络通信发给服务器数据，
+客户端内部不需要关心网络通信问题，就像是只调用了一个接口就完成
+brpc是一个rpc框架：远程调用框架
+
+int Add(int a, int b)
+远程是把数据处理过程直接在本地封装实现，进行调用完成功能。
+rpc框架：将数据处理的过程交给服务器来进行。
+
+本地                                        服务器Add(int a, int b)
+int Add(int a, int b)
+内部通过网络通信发给服务器，让服务器来算
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/995a8c88f27a4c8899b40dac6864c503.png)
+用c++编写的工业级工具。
+有grpc（谷歌），brpc（百度）
+# 安装
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/3247ce55431f45b993b7cf98fe3e7913.png)
+克隆仓库
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/c6dbd3707b92425593cb0ba111c8c9a3.png)
+关闭brpc日志输出，用其他的日志输出器
+![#include <butil/logging.h>](https://i-blog.csdnimg.cn/direct/fbae94efd9b04a18968ff672cd52da78.png)
+
+# 相关类和接口
+protobuf类与接口
+
+proto文件编写
+touch main.proto
+```
+syntax=proto3;#声明版本
+package example;#声明命名空间
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/6ebe14ebd6f64fd88dd13e843892e2f2.png)
+
+原生版本rpc相关的接口会生成出来，比较全面
+
+像定义结构体一样，定义请求对象，里面有那些字段进行说明
+message EchoRequest{
+	string message = 1;#记录各个自动名称，所以需要声明编号，如1
+}
+
+响应
+message EchoResponse{
+	string message=1
+}
+
+定义rpc接口
+service EchoService{
+rpc Echo(EchoRequest) return (EchorResponse)#远程调用接口
+}
+
+
+编译proto会生成c++代码，会有大量类为避免与全局的类冲突，所以我们可以为此设置命名空间
+
+
+```
+高亮显示
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/1acb668855f340129ec7075690a24893.png)
+生成框架实用代码
+protoc --cpp_out=./ main.proto
+main.pb.cc
+main.pb.h
+有命名空间 example
+消息结构
+只有一个字段
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/a70e026cc98843919fbfd98be1085d77.png)
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/2cc9dc3e0e054b86a8fa092083572c86.png)
+服务端需要实现的接口。继承这个类，实现这个虚函数。把结果放在响应中，返回给客户端
+
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/9e6d5e8aefbb423ab212330baa599f49.png)
+客户端使用的类。
+服务端客户端都会涉及特殊的结构，protobuf里的两个类：
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/424d16c468584c63b8b1aaab66fb36bb.png)
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/8c7934fc9970475ab35dac67bd1b82eb.png)
+客户端服务端都内部都涉及
+RpcController是rpc上下文管理，告诉我们请求是成功还是失败。失败的错误原因是什么会给我们（两端都用到）
+Closure 同步不用，异步用。不会立即得到结果，需要我们设置回调函数，告诉它返回结果处理。（客户端）。服务端：什么时候Response设定完成，进行响应。Run接口：如果业务处理完，响应设置好，调用run接口才真正响应给客户端
+
+protobuf相关类：
+RpcController：上下文管理类——目前主要用于判断rpc请求是否是ok的
+Closure：客户端——主要用于异步处理回调；服务端——通过Run()接口宣告请求处理完毕并给客户端响应。（Echo结束不代表业务处理完毕）
+
+服务端用到的其他类：
+Server：服务器类，Add...里添加什么服务才会处理什么请求，Start服务器启动端口
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/a8f0101abaa54e38b577f0794a819ebd.png)
+ServerOptions：服务器参数配置类
+
+ClosureGuard：防止程序员把Run忘了，用智能管理对象管理
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/228a7e57b6194c2ea1a0fe27a5a0b4fb.png)
+客户端相关类：
+Channel：网络通信信道
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/97f60ffd4bc04cbc92b20969d8e35028.png)
+Rpc调用实现实例：
+服务端：
+创建子类继承pb中的EchoService服务器，并实现内部的业务接口逻辑
+创建rpc服务类，搭建服务器类
+向服务器类中添加rpc子服务对象——告诉服务器手动什么请求调用那个端口
+启动服务器
+客户端：
+创建网络通信信道
+实例化pb中的EchoService_Stub类对象
+发起rpc请求，获取响应进行处理
+
+
+
+
+
+
+
+
+
+
+
