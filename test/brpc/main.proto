@@ -1,0 +1,16 @@
+syntax="proto3";//声明版本
+package example;//声明命名空间
+
+message EchoRequest//定义请求对象
+{
+    string message = 1;//变量编号
+}
+message EchoResponse
+{
+    string message = 1;
+}
+//定义rpc接口
+service EchoService
+{
+    rpc Echo(EchoRequest) returns (EchoResponse);//远程接口调用
+}
