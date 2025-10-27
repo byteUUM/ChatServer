@@ -1,6 +1,6 @@
 syntax="proto3";//声明版本
 package example;//声明命名空间
-
+option cc_generic_services = true;
 message EchoRequest//定义请求对象
 {
     string message = 1;//变量编号

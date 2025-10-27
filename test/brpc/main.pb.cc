@@ -48,7 +48,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace example
 static ::_pb::Metadata file_level_metadata_main_2eproto[2];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_main_2eproto = nullptr;
-static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_main_2eproto = nullptr;
+static const ::_pb::ServiceDescriptor* file_level_service_descriptors_main_2eproto[1];
 
 const uint32_t TableStruct_main_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   ~0u,  // no _has_bits_
@@ -80,12 +80,12 @@ const char descriptor_table_protodef_main_2eproto[] PROTOBUF_SECTION_VARIABLE(pr
   "\n\nmain.proto\022\007example\"\036\n\013EchoRequest\022\017\n\007"
   "message\030\001 \001(\t\"\037\n\014EchoResponse\022\017\n\007message"
   "\030\001 \001(\t2B\n\013EchoService\0223\n\004Echo\022\024.example."
-  "EchoRequest\032\025.example.EchoResponseb\006prot"
-  "o3"
+  "EchoRequest\032\025.example.EchoResponseB\003\200\001\001b"
+  "\006proto3"
   ;
 static ::_pbi::once_flag descriptor_table_main_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_main_2eproto = {
-    false, false, 162, descriptor_table_protodef_main_2eproto,
+    false, false, 167, descriptor_table_protodef_main_2eproto,
     "main.proto",
     &descriptor_table_main_2eproto_once, nullptr, 0, 2,
     schemas, file_default_instances, TableStruct_main_2eproto::offsets,
@@ -488,6 +488,93 @@ void EchoResponse::InternalSwap(EchoResponse* other) {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_main_2eproto_getter, &descriptor_table_main_2eproto_once,
       file_level_metadata_main_2eproto[1]);
+}
+
+// ===================================================================
+
+EchoService::~EchoService() {}
+
+const ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor* EchoService::descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_main_2eproto);
+  return file_level_service_descriptors_main_2eproto[0];
+}
+
+const ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor* EchoService::GetDescriptor() {
+  return descriptor();
+}
+
+void EchoService::Echo(::PROTOBUF_NAMESPACE_ID::RpcController* controller,
+                         const ::example::EchoRequest*,
+                         ::example::EchoResponse*,
+                         ::google::protobuf::Closure* done) {
+  controller->SetFailed("Method Echo() not implemented.");
+  done->Run();
+}
+
+void EchoService::CallMethod(const ::PROTOBUF_NAMESPACE_ID::MethodDescriptor* method,
+                             ::PROTOBUF_NAMESPACE_ID::RpcController* controller,
+                             const ::PROTOBUF_NAMESPACE_ID::Message* request,
+                             ::PROTOBUF_NAMESPACE_ID::Message* response,
+                             ::google::protobuf::Closure* done) {
+  GOOGLE_DCHECK_EQ(method->service(), file_level_service_descriptors_main_2eproto[0]);
+  switch(method->index()) {
+    case 0:
+      Echo(controller,
+             ::PROTOBUF_NAMESPACE_ID::internal::DownCast<const ::example::EchoRequest*>(
+                 request),
+             ::PROTOBUF_NAMESPACE_ID::internal::DownCast<::example::EchoResponse*>(
+                 response),
+             done);
+      break;
+    default:
+      GOOGLE_LOG(FATAL) << "Bad method index; this should never happen.";
+      break;
+  }
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message& EchoService::GetRequestPrototype(
+    const ::PROTOBUF_NAMESPACE_ID::MethodDescriptor* method) const {
+  GOOGLE_DCHECK_EQ(method->service(), descriptor());
+  switch(method->index()) {
+    case 0:
+      return ::example::EchoRequest::default_instance();
+    default:
+      GOOGLE_LOG(FATAL) << "Bad method index; this should never happen.";
+      return *::PROTOBUF_NAMESPACE_ID::MessageFactory::generated_factory()
+          ->GetPrototype(method->input_type());
+  }
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message& EchoService::GetResponsePrototype(
+    const ::PROTOBUF_NAMESPACE_ID::MethodDescriptor* method) const {
+  GOOGLE_DCHECK_EQ(method->service(), descriptor());
+  switch(method->index()) {
+    case 0:
+      return ::example::EchoResponse::default_instance();
+    default:
+      GOOGLE_LOG(FATAL) << "Bad method index; this should never happen.";
+      return *::PROTOBUF_NAMESPACE_ID::MessageFactory::generated_factory()
+          ->GetPrototype(method->output_type());
+  }
+}
+
+EchoService_Stub::EchoService_Stub(::PROTOBUF_NAMESPACE_ID::RpcChannel* channel)
+  : channel_(channel), owns_channel_(false) {}
+EchoService_Stub::EchoService_Stub(
+    ::PROTOBUF_NAMESPACE_ID::RpcChannel* channel,
+    ::PROTOBUF_NAMESPACE_ID::Service::ChannelOwnership ownership)
+  : channel_(channel),
+    owns_channel_(ownership == ::PROTOBUF_NAMESPACE_ID::Service::STUB_OWNS_CHANNEL) {}
+EchoService_Stub::~EchoService_Stub() {
+  if (owns_channel_) delete channel_;
+}
+
+void EchoService_Stub::Echo(::PROTOBUF_NAMESPACE_ID::RpcController* controller,
+                              const ::example::EchoRequest* request,
+                              ::example::EchoResponse* response,
+                              ::google::protobuf::Closure* done) {
+  channel_->CallMethod(descriptor()->method(0),
+                       controller, request, response, done);
 }
 
 // @@protoc_insertion_point(namespace_scope)
