@@ -10,6 +10,7 @@ class ServiceChannel
 {
 public:
     using ChannelPtr = std::shared_ptr<brpc::Channel>;
+    using ptr = std::shared_ptr<ServiceChannel>;
     ServiceChannel(std::string &name)
         : _server_name(name), _index(0)
     {
@@ -70,4 +71,64 @@ private:
     std::string _server_name; // 服务名称
     std::vector<ChannelPtr> _channels;
     std::unordered_map<std::string, ChannelPtr> _hosts; // 主机地址与信道关系
+};
+class ServiceManage
+{
+public:
+    using ptr = std::shared_ptr<ServiceManage>;
+    ServiceChannel::ChannelPtr choose(const std::string& service_name)
+    {
+        std::unique_lock lock(_mutex);
+        if(_services.find(service_name)==_services.end())
+        {
+            LOG_INFO("当前没有跳过{}服务的节点",service_name);
+            return ServiceChannel::ChannelPtr();
+        }
+        return _services[service_name]->choose();
+    }
+    void declard(const std::string& service_name)
+    {
+        std::unique_lock lock(_mutex);
+        _follow_services.insert(service_name);
+    }
+    //服务上线处理
+    void onServiceOnline(const std::string& service_name,const std::string& host)
+    {
+        std::unique_lock lock(_mutex);
+        if(_follow_services.find(host)!=_follow_services.end())
+        {
+            LOG_INFO("{} 此服务不关心",service_name);
+            return;
+        }
+        if(_services.find(service_name)==_services.end())
+        {
+            ServiceChannel::ptr sc(std::make_shared<ServiceChannel>(service_name));
+            sc->append(host);
+            _services.insert(make_pair(service_name,sc));
+        }
+        else
+        {
+            ServiceChannel::ptr sc = _services[service_name];
+            sc->append(host);
+        }
+        LOG_INFO("{}-{} 服务节点已上线",service_name,host);
+    }
+    //服务下线处理
+    void onServiceOffline(const std::string& service_name, const std::string& host)
+    {
+        std::unique_lock lock(_mutex);
+        if(_services.find(service_name)==_services.end())
+        {
+            LOG_WARN("{} 该服务不存在");
+            return;
+        }
+        ServiceChannel::ptr sc = _services[service_name];
+        sc->remove(host);
+        LOG_INFO("{}-{} 服务节点已删除");
+    }
+
+private:
+    std::mutex _mutex;
+    std::unordered_set<std::string> _follow_services;
+    std::unordered_map<std::string,ServiceChannel::ptr> _services;
 };

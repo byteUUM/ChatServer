@@ -9,6 +9,7 @@
 class Registry
 {
 public:
+    using ptr=std::shared_ptr<Registry>;
     Registry(const std::string& host)
     :_client(std::make_shared<etcd::Client>(host))
     ,_keep_alive(_client->leasekeepalive(3).get())
@@ -16,7 +17,7 @@ public:
     {}
     bool registry(const std::string& key,const std::string& val)
     {
-        auto rsp = _client->put(key,val,_lease_id,true).get();
+        auto rsp = _client->put(key,val,_lease_id).get();
         if(rsp.is_ok()==false)
         {
             //替换为日志输出更为适宜
@@ -27,7 +28,7 @@ public:
     }
     ~Registry()
     {
-        _client->Cancel();
+        _keep_alive->Cancel();
     }
 private:
     std::shared_ptr<etcd::Client> _client;
@@ -38,6 +39,7 @@ class Discovery
 {
 public:
     using NotifyCallback = std::function<void(std::string,std::string)>;
+    using ptr = std::shared_ptr<Discovery>;
     Discovery(const std::string& host
         ,const std::string& basedir
         ,const NotifyCallback& put_cb
