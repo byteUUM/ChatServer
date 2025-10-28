@@ -11,7 +11,7 @@ DEFINE_int32(log_level, 0, "发布模式下，用于指定日志输出等级");
 
 DEFINE_string(etcd_host, "http://127.0.0.1:2379", "服务注册中心地址");
 DEFINE_string(base_service, "/service", "服务监控根目录");
-DEFINE_string(instance_name, "/user/instance1", "当前实例名称");
+DEFINE_string(instance_name, "/echo/instance", "当前实例名称");
 DEFINE_string(access_host, "127.0.0.1:7070", "当前实例的外部访问地址");
 DEFINE_int32(listen_port,7070,"Rpc服务监听端口");
 
@@ -35,10 +35,6 @@ int main(int argc, char *argv[])
     google::ParseCommandLineFlags(&argc, &argv, true);
     init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
 
-    Registry::ptr rclient = std::make_shared<Registry>(FLAGS_etcd_host);
-    LOG_DEBUG("服务名称: {}", FLAGS_base_service + FLAGS_instance_name);
-    rclient->registry(FLAGS_base_service + FLAGS_instance_name, FLAGS_access_host);
-
     //1.构建服务器
     brpc::Server server;
     //2.向服务器对象中新增EchoService服务
@@ -59,6 +55,11 @@ int main(int argc, char *argv[])
         std::cout<<"服务启动失败"<<std::endl;
         return -2;
     }
+    
+    Registry::ptr rclient = std::make_shared<Registry>(FLAGS_etcd_host);
+    rclient->registry(FLAGS_base_service + FLAGS_instance_name, FLAGS_access_host);
+    LOG_DEBUG("服务启动: {}", FLAGS_base_service + FLAGS_instance_name);
+
     server.RunUntilAskedToQuit();//等待运行结束
     return 0;
 }

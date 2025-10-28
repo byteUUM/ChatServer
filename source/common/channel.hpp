@@ -1,3 +1,4 @@
+#pragma once
 #include <brpc/channel.h>
 #include <string>
 #include <vector>
@@ -11,7 +12,7 @@ class ServiceChannel
 public:
     using ChannelPtr = std::shared_ptr<brpc::Channel>;
     using ptr = std::shared_ptr<ServiceChannel>;
-    ServiceChannel(std::string &name)
+    ServiceChannel(const std::string &name)
         : _server_name(name), _index(0)
     {
     }
@@ -40,12 +41,12 @@ public:
         auto ret = _hosts.find(host);
         if (ret == _hosts.end())
         {
-            LOG_ERR("{}-{}服务不存在",host,_server_name);
+            LOG_ERR("{}-{}服务不存在", host, _server_name);
             return;
         }
-        for(auto it = _channels.begin();it!=_channels.end();it++)
+        for (auto it = _channels.begin(); it != _channels.end(); it++)
         {
-            if(*it == _hosts[host])
+            if (*it == _hosts[host])
             {
                 _channels.erase(it);
                 break;
@@ -56,15 +57,16 @@ public:
     ChannelPtr choose() // 服务获取
     {
         std::unique_lock lock(_mutex);
-        if(_channels.size()==0)
+        if (_channels.size() == 0)
         {
-            LOG_INFO("当前没有提供 {} 服务的节点",_server_name);
+            LOG_INFO("当前没有提供 {} 服务的节点", _server_name);
             return ChannelPtr();
         }
         int32_t index = _index;
-        _index = ++_index%_channels.size();
+        _index = ++_index % _channels.size();
         return _channels[index];
     }
+
 private:
     std::mutex _mutex;
     int32_t _index;           // 轮询计数
@@ -76,59 +78,69 @@ class ServiceManage
 {
 public:
     using ptr = std::shared_ptr<ServiceManage>;
-    ServiceChannel::ChannelPtr choose(const std::string& service_name)
+    ServiceChannel::ChannelPtr choose(const std::string &service_name)
     {
         std::unique_lock lock(_mutex);
-        if(_services.find(service_name)==_services.end())
+        if (_services.find(service_name) == _services.end())
         {
-            LOG_INFO("当前没有跳过{}服务的节点",service_name);
+            LOG_INFO("当前没有{}服务的节点", service_name);
             return ServiceChannel::ChannelPtr();
         }
         return _services[service_name]->choose();
     }
-    void declard(const std::string& service_name)
+    void declard(const std::string &service_name)
     {
         std::unique_lock lock(_mutex);
         _follow_services.insert(service_name);
     }
-    //服务上线处理
-    void onServiceOnline(const std::string& service_name,const std::string& host)
+    // 服务上线处理
+    void onServiceOnline(const std::string &service_instance, const std::string &host)
     {
+        std::string service_name = getServiceName(service_instance);
         std::unique_lock lock(_mutex);
-        if(_follow_services.find(host)!=_follow_services.end())
+        if (_follow_services.find(service_name) != _follow_services.end())
         {
-            LOG_INFO("{} 此服务不关心",service_name);
+            LOG_INFO("{} 此服务不关心", service_name);
             return;
         }
-        if(_services.find(service_name)==_services.end())
+        if (_services.find(service_name) == _services.end())
         {
             ServiceChannel::ptr sc(std::make_shared<ServiceChannel>(service_name));
             sc->append(host);
-            _services.insert(make_pair(service_name,sc));
+            _services.insert(make_pair(service_name, sc));
         }
         else
         {
             ServiceChannel::ptr sc = _services[service_name];
             sc->append(host);
         }
-        LOG_INFO("{}-{} 服务节点已上线",service_name,host);
+        LOG_INFO("{}-{} 服务节点已上线", service_name, host);
     }
-    //服务下线处理
-    void onServiceOffline(const std::string& service_name, const std::string& host)
+    // 服务下线处理
+    void onServiceOffline(const std::string &service_instance, const std::string &host)
     {
+        std::string service_name = getServiceName(service_instance);
         std::unique_lock lock(_mutex);
-        if(_services.find(service_name)==_services.end())
+        if (_services.find(service_name) == _services.end())
         {
-            LOG_WARN("{} 该服务不存在");
+            LOG_WARN("{} 该服务不存在",host);
             return;
         }
         ServiceChannel::ptr sc = _services[service_name];
         sc->remove(host);
-        LOG_INFO("{}-{} 服务节点已删除");
+        LOG_INFO("{}-{} 服务节点已删除",service_name,host);
     }
-
+    std::string getServiceName(const std::string &service_instance)
+    {
+        auto pos = service_instance.find_last_of('/');
+        if (pos == std::string::npos)
+            return service_instance;
+        return service_instance.substr(0, pos);
+    }
 private:
     std::mutex _mutex;
     std::unordered_set<std::string> _follow_services;
-    std::unordered_map<std::string,ServiceChannel::ptr> _services;
+    std::unordered_map<std::string, ServiceChannel::ptr> _services;
 };
+
+

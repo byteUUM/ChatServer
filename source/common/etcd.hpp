@@ -1,3 +1,4 @@
+#pragma once
 #include <etcd/Client.hpp>
 #include <etcd/KeepAlive.hpp>
 #include <etcd/Response.hpp>
@@ -38,7 +39,7 @@ private:
 class Discovery
 {
 public:
-    using NotifyCallback = std::function<void(std::string,std::string)>;
+    using NotifyCallback = std::function<void(std::string, std::string)>;
     using ptr = std::shared_ptr<Discovery>;
     Discovery(const std::string& host
         ,const std::string& basedir
@@ -49,15 +50,17 @@ public:
     ,_put_cb(put_cb)
     ,_del_cb(del_cb)
     {
+        std::cout<<"basedir="<<basedir<<std::endl;
         auto rsp = _client->ls(basedir).get();
         if(rsp.is_ok()==false)
         {
             std::cout<<"获取数据失败 "<<rsp.error_message()<<std::endl;
         }
         int sz = rsp.keys().size();
+        std::cout<<"size="<<sz<<std::endl;
         for(int i=0;i<sz;i++)
         {
-            if(_del_cb)
+            if(_put_cb)
                 _put_cb(rsp.key(i),rsp.value(i).as_string());
         }
         _watcher = std::make_shared<etcd::Watcher>(*_client,basedir
