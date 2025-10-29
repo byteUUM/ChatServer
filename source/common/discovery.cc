@@ -19,27 +19,21 @@ int main(int argc, char *argv[])
     init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
     // 构造rpc管理对象
     ServiceManage::ptr sm(std::make_shared<ServiceManage>());
-    sm->declard(FLAGS_call_service);
+    //sm->declard(FLAGS_call_service);
     auto put_cb = std::bind(&ServiceManage::onServiceOnline, sm.get(), std::placeholders::_1, std::placeholders::_2);
     auto del_cb = std::bind(&ServiceManage::onServiceOffline, sm.get(), std::placeholders::_1, std::placeholders::_2);
     // 构建服务发现对象
-    std::cout<<"构建服务发现对象"<<std::endl;
-    //Discovery::ptr dclient = std::make_shared<Discovery>(FLAGS_etcd_host, FLAGS_base_service, put_cb, del_cb);
-    int i = 0;
+    Discovery::ptr dclient = std::make_shared<Discovery>(FLAGS_etcd_host, FLAGS_base_service, put_cb, del_cb);
     while (1)
     {
-        i++;
-        Discovery::ptr dclient = std::make_shared<Discovery>(FLAGS_etcd_host, FLAGS_base_service, put_cb, del_cb);
+       // Discovery::ptr dclient = std::make_shared<Discovery>(FLAGS_etcd_host, FLAGS_base_service, put_cb, del_cb);
         // 通过rpc管理对象获取信道
         std::shared_ptr<brpc::Channel> channel = sm->choose(FLAGS_call_service);
         if (!channel)
         {
             std::this_thread::sleep_for(std::chrono::seconds(3));
-            std::cout<<i<<std::endl;
             continue;
-            //return -1;
         }
-        std::cout<<"yy"<<std::endl;
         example::EchoService_Stub stub(channel.get());
         example::EchoRequest req;
         req.set_message("hello brpc");
