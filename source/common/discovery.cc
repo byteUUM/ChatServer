@@ -26,12 +26,12 @@ int main(int argc, char *argv[])
     Discovery::ptr dclient = std::make_shared<Discovery>(FLAGS_etcd_host, FLAGS_base_service, put_cb, del_cb);
     while (1)
     {
-       // Discovery::ptr dclient = std::make_shared<Discovery>(FLAGS_etcd_host, FLAGS_base_service, put_cb, del_cb);
+        //Discovery::ptr dclient = std::make_shared<Discovery>(FLAGS_etcd_host, FLAGS_base_service, put_cb, del_cb);
         // 通过rpc管理对象获取信道
         std::shared_ptr<brpc::Channel> channel = sm->choose(FLAGS_call_service);
         if (!channel)
         {
-            std::this_thread::sleep_for(std::chrono::seconds(3));
+            std::this_thread::sleep_for(std::chrono::seconds(1));
             continue;
         }
         example::EchoService_Stub stub(channel.get());
@@ -46,10 +46,11 @@ int main(int argc, char *argv[])
             delete cntl;
             delete rsp;
             LOG_ERR("调用失败");
-            return -1;
+            std::this_thread::sleep_for(std::chrono::seconds(1));
+            continue;
         }
         std::cout << "收到响应 " << rsp->message() << std::endl;
-        std::this_thread::sleep_for(std::chrono::seconds(3));
+        std::this_thread::sleep_for(std::chrono::seconds(1));
     }
     return 0;
 }

@@ -50,14 +50,12 @@ public:
     ,_put_cb(put_cb)
     ,_del_cb(del_cb)
     {
-        std::cout<<"basedir="<<basedir<<std::endl;
         auto rsp = _client->ls(basedir).get();
         if(rsp.is_ok()==false)
         {
             std::cout<<"获取数据失败 "<<rsp.error_message()<<std::endl;
         }
         int sz = rsp.keys().size();
-        std::cout<<"size="<<sz<<std::endl;
         for(int i=0;i<sz;i++)
         {
             if(_put_cb)
@@ -76,9 +74,11 @@ public:
         for(auto const& ev: rsp.events())
         {
             if (ev.event_type() == etcd::Event::EventType::PUT) {
+                if (_put_cb) _put_cb(ev.kv().key(), ev.kv().as_string());
                 std::cout << "上线服务：" << ev.kv().key() << "-" << ev.kv().as_string() << std::endl;
             }else if (ev.event_type() == etcd::Event::EventType::DELETE_) {
-                std::cout << "下线服务：" << ev.kv().key() << "-" << ev.kv().as_string() << std::endl;
+                if (_del_cb) _del_cb(ev.prev_kv().key(), ev.prev_kv().as_string());
+                std::cout << "下线服务：" << ev.prev_kv().key() << "-" << ev.prev_kv().as_string() << std::endl;
             }
         }
     }
