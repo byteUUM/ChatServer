@@ -77,13 +77,13 @@ public:
             if(ret.status_code<200||ret.status_code>=300)
             {
                 LOG_ERR("创建索引 {} 失败",_name);
-                return -1;
+                return false;
             }
         }
         catch (std::exception &e)
         {
                 LOG_ERR("创建索引 {} 失败:{}",_name,e.what());
-                return -1;
+                return false;
         }
         //std::cout << _index << std::endl;
         return true;
