@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 #include "../spdlog/logger.hpp"
-
+//序列化
 bool Serialize(const Json::Value &val, std::string &out)
 {
     // 通过工厂类构建StreamWriter
@@ -19,6 +19,7 @@ bool Serialize(const Json::Value &val, std::string &out)
     out = ss.str();
     return true;
 }
+//反序列化
 bool UnSerialize(const std::string &str, Json::Value &val)
 {
     auto crb = Json::CharReaderBuilder().newCharReader();
@@ -31,6 +32,7 @@ bool UnSerialize(const std::string &str, Json::Value &val)
     }
     return true;
 }
+//创建索引
 class ESIndex
 {
 public:
@@ -86,7 +88,6 @@ public:
         //std::cout << _index << std::endl;
         return true;
     }
-
 private:
     std::string _name;
     std::string _type;
@@ -95,7 +96,7 @@ private:
     std::shared_ptr<elasticlient::Client> _client;
 };
 
-
+//插入数据
 class ESInsert
 {
 public:
@@ -139,6 +140,7 @@ private:
     std::shared_ptr<elasticlient::Client> _client;
 };
 
+//删除数据
 class ESRemove
 {
 public:
@@ -171,6 +173,7 @@ private:
     std::shared_ptr<elasticlient::Client> _client;
 };
 
+//查询数据
 class ESSearch
 {
 public:
