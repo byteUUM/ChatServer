@@ -41,7 +41,7 @@ private:
 class Classes
 {
 public:
-    Classes(std::string &name)
+    Classes(std::string name)
         : _name(name)
     {
     }
