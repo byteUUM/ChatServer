@@ -69,6 +69,10 @@
         "variant": "cpp",
         "semaphore": "cpp",
         "complex": "cpp",
-        "future": "cpp"
+        "future": "cpp",
+        "codecvt": "cpp",
+        "coroutine": "cpp",
+        "csignal": "cpp",
+        "source_location": "cpp"
     }
 }

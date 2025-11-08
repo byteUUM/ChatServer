@@ -1,4 +1,3 @@
-#pragma once
 #include <etcd/Client.hpp>
 #include <etcd/KeepAlive.hpp>
 #include <etcd/Response.hpp>
@@ -10,7 +9,6 @@
 class Registry
 {
 public:
-    using ptr=std::shared_ptr<Registry>;
     Registry(const std::string& host)
     :_client(std::make_shared<etcd::Client>(host))
     ,_keep_alive(_client->leasekeepalive(3).get())
@@ -18,7 +16,7 @@ public:
     {}
     bool registry(const std::string& key,const std::string& val)
     {
-        auto rsp = _client->put(key,val,_lease_id).get();
+        auto rsp = _client->put(key,val,_lease_id,true).get();
         if(rsp.is_ok()==false)
         {
             //替换为日志输出更为适宜
@@ -29,7 +27,7 @@ public:
     }
     ~Registry()
     {
-        _keep_alive->Cancel();
+        _client->Cancel();
     }
 private:
     std::shared_ptr<etcd::Client> _client;
@@ -39,8 +37,7 @@ private:
 class Discovery
 {
 public:
-    using NotifyCallback = std::function<void(std::string, std::string)>;
-    using ptr = std::shared_ptr<Discovery>;
+    using NotifyCallback = std::function<void(std::string,std::string)>;
     Discovery(const std::string& host
         ,const std::string& basedir
         ,const NotifyCallback& put_cb
@@ -58,7 +55,7 @@ public:
         int sz = rsp.keys().size();
         for(int i=0;i<sz;i++)
         {
-            if(_put_cb)
+            if(_del_cb)
                 _put_cb(rsp.key(i),rsp.value(i).as_string());
         }
         _watcher = std::make_shared<etcd::Watcher>(*_client,basedir
@@ -74,11 +71,9 @@ public:
         for(auto const& ev: rsp.events())
         {
             if (ev.event_type() == etcd::Event::EventType::PUT) {
-                if (_put_cb) _put_cb(ev.kv().key(), ev.kv().as_string());
                 std::cout << "上线服务：" << ev.kv().key() << "-" << ev.kv().as_string() << std::endl;
             }else if (ev.event_type() == etcd::Event::EventType::DELETE_) {
-                if (_del_cb) _del_cb(ev.prev_kv().key(), ev.prev_kv().as_string());
-                std::cout << "下线服务：" << ev.prev_kv().key() << "-" << ev.prev_kv().as_string() << std::endl;
+                std::cout << "下线服务：" << ev.kv().key() << "-" << ev.kv().as_string() << std::endl;
             }
         }
     }
