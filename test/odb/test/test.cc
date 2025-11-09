@@ -116,28 +116,6 @@ void select_student_classes(odb::mysql::database& db)
     }
 }
 
-void select_all(odb::mysql::database& db)
-{
-    try
-    {
-        odb::transaction trans(db.begin());
-        typedef odb::query<Student> query;
-        typedef odb::result<struct all_name> result;
-        result r(db.query<struct all_name>(query::id == 1));
-        for(auto it = r.begin();it!=r.end();it++)
-        {
-            std::cout<<it->_name<<" ";
-        }
-        std::cout<<std::endl;
-
-        trans.commit();
-    }
-    catch(const std::exception &e)
-    {
-        std::cout<<"查询失败: "<<e.what()<<std::endl;
-    }
-}
-
 void updata_student(odb::mysql::database &db, Student &stu)
 {
     try
@@ -175,6 +153,5 @@ int main(int argc, char *argv[])
     // remove_student(db);
     //查询
     select_student_classes(db);
-    select_all(db);
     return 0;
 }

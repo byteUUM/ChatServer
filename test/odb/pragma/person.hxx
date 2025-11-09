@@ -26,3 +26,4 @@ private:
     std::string _name;
 };
 //odb -d mysql --generate-query --generate-schema --profile boost/date-time person.hxx
+
