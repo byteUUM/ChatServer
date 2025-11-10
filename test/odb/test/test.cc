@@ -116,6 +116,7 @@ void select_student_classes(odb::mysql::database& db)
     }
 }
 
+
 void updata_student(odb::mysql::database &db, Student &stu)
 {
     try
