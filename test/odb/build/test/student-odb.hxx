@@ -4,8 +4,8 @@
 // compiler for C++.
 //
 
-#ifndef STUDENT_CLASSES_ODB_HXX
-#define STUDENT_CLASSES_ODB_HXX
+#ifndef STUDENT_ODB_HXX
+#define STUDENT_ODB_HXX
 
 // Begin prologue.
 //
@@ -26,10 +26,11 @@
 
 #include <odb/pre.hxx>
 
-#include "student_classes.hxx"
+#include "student.hxx"
 
 #include <memory>
 #include <cstddef>
+#include <utility>
 
 #include <odb/core.hxx>
 #include <odb/traits.hxx>
@@ -383,6 +384,9 @@ namespace odb
 
     static void
     persist (database&, object_type&);
+
+    static pointer_type
+    find (database&, const id_type&);
 
     static bool
     find (database&, const id_type&, object_type&);
@@ -767,8 +771,8 @@ namespace odb
   };
 }
 
-#include "student_classes-odb.ixx"
+#include "student-odb.ixx"
 
 #include <odb/post.hxx>
 
-#endif // STUDENT_CLASSES_ODB_HXX
+#endif // STUDENT_ODB_HXX

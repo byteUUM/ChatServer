@@ -1,8 +1,8 @@
 #include <gflags/gflags.h>
 #include <odb/database.hxx>
 #include <odb/mysql/database.hxx>
-#include "student_classes.hxx"
-#include "student_classes-odb.hxx"
+#include "student.hxx"
+#include "student-odb.hxx"
 
 DEFINE_string(host, "127.0.0.1", "主机号");
 DEFINE_uint32(port, 0, "端口号");

@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+667a0f251f0f40b46b56ff39b8ac918d student-odb.cxx

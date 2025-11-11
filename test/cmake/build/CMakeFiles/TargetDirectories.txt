@@ -1,0 +1,3 @@
+/home/qsy/ChatServer/test/cmake/build/CMakeFiles/test.dir
+/home/qsy/ChatServer/test/cmake/build/CMakeFiles/edit_cache.dir
+/home/qsy/ChatServer/test/cmake/build/CMakeFiles/rebuild_cache.dir

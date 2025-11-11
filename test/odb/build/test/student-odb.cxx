@@ -6,7 +6,7 @@
 
 #include <odb/pre.hxx>
 
-#include "student_classes-odb.hxx"
+#include "student-odb.hxx"
 
 #include <cassert>
 #include <cstring>  // std::memcpy
@@ -558,6 +558,62 @@ namespace odb
       throw object_not_persistent ();
 
     pointer_cache_traits::erase (db, id);
+  }
+
+  access::object_traits_impl< ::Student, id_mysql >::pointer_type
+  access::object_traits_impl< ::Student, id_mysql >::
+  find (database& db, const id_type& id)
+  {
+    using namespace mysql;
+
+    {
+      pointer_type p (pointer_cache_traits::find (db, id));
+
+      if (!pointer_traits::null_ptr (p))
+        return p;
+    }
+
+    mysql::connection& conn (
+      mysql::transaction::current ().connection (db));
+    statements_type& sts (
+      conn.statement_cache ().find_object<object_type> ());
+
+    statements_type::auto_lock l (sts);
+
+    if (l.locked ())
+    {
+      if (!find_ (sts, &id))
+        return pointer_type ();
+    }
+
+    pointer_type p (
+      access::object_factory<object_type, pointer_type>::create ());
+    pointer_traits::guard pg (p);
+
+    pointer_cache_traits::insert_guard ig (
+      pointer_cache_traits::insert (db, id, p));
+
+    object_type& obj (pointer_traits::get_ref (p));
+
+    if (l.locked ())
+    {
+      select_statement& st (sts.find_statement ());
+      ODB_POTENTIALLY_UNUSED (st);
+
+      callback (db, obj, callback_event::pre_load);
+      init (obj, sts.image (), &db);
+      load_ (sts, obj, false);
+      sts.load_delayed (0);
+      l.unlock ();
+      callback (db, obj, callback_event::post_load);
+      pointer_cache_traits::load (ig.position ());
+    }
+    else
+      sts.delay_load (id, obj, ig.position ());
+
+    ig.release ();
+    pg.release ();
+    return p;
   }
 
   bool access::object_traits_impl< ::Student, id_mysql >::
@@ -1539,11 +1595,11 @@ namespace odb
     r += "FROM `Student`";
 
     r += " LEFT JOIN `Classes` AS `classes` ON";
-    // From student_classes.hxx:56:5
+    // From student.hxx:57:5
     r += query_columns::Student::classes_id == query_columns::classes::id;
 
     query_base_type c (
-      // From student_classes.hxx:57:9
+      // From student.hxx:58:9
       (q.empty () ? query_base_type::true_expr : q));
 
     c.optimize ();
@@ -1676,7 +1732,7 @@ namespace odb
   query_statement (const query_base_type& q)
   {
     query_base_type r (
-      // From student_classes.hxx:72:17
+      // From student.hxx:73:17
       "select name from Student " + (q.empty () ? query_base_type::true_expr : q));
     return r;
   }
