@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+11774043acb329867c8dfa5b54b95b71 speech.pb.cc

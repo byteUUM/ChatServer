@@ -1,0 +1,1 @@
+/usr/bin/c++ -rdynamic CMakeFiles/speech_client.dir/test/sheep_client.cc.o CMakeFiles/speech_client.dir/speech.pb.cc.o -o speech_client  -Wl,-rpath,/usr/local/lib: -lgflags -lspdlog -lfmt -lbrpc -lssl -lcrypto /usr/local/lib/libprotobuf.so.31 -lleveldb -letcd-cpp-api -lcpprest -lcurl /usr/local/lib/libjsoncpp.so.1.8.4 
