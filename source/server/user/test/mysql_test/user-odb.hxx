@@ -140,7 +140,7 @@ namespace odb
 
     static const nickname_type_ nickname;
 
-    // desrciption
+    // description
     //
     typedef
     mysql::query_column<
@@ -148,9 +148,9 @@ namespace odb
         ::std::basic_string< char >,
         mysql::id_string >::query_type,
       mysql::id_string >
-    desrciption_type_;
+    description_type_;
 
-    static const desrciption_type_ desrciption;
+    static const description_type_ description;
 
     // phone
     //
@@ -205,9 +205,9 @@ namespace odb
   nickname (A::table_name, "`nickname`", 0);
 
   template <typename A>
-  const typename query_columns< ::bite_im::User, id_mysql, A >::desrciption_type_
+  const typename query_columns< ::bite_im::User, id_mysql, A >::description_type_
   query_columns< ::bite_im::User, id_mysql, A >::
-  desrciption (A::table_name, "`desrciption`", 0);
+  description (A::table_name, "`description`", 0);
 
   template <typename A>
   const typename query_columns< ::bite_im::User, id_mysql, A >::phone_type_
@@ -262,11 +262,11 @@ namespace odb
       unsigned long _nickname_size;
       my_bool _nickname_null;
 
-      // _desrciption
+      // _description
       //
-      details::buffer _desrciption_value;
-      unsigned long _desrciption_size;
-      my_bool _desrciption_null;
+      details::buffer _description_value;
+      unsigned long _description_size;
+      my_bool _description_null;
 
       // _phone
       //

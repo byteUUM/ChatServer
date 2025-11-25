@@ -8,7 +8,7 @@ CREATE TABLE `user` (
   `id` BIGINT UNSIGNED NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `user_id` varchar(64) NOT NULL,
   `nickname` varchar(64) NULL,
-  `desrciption` TEXT NULL,
+  `description` TEXT NULL,
   `phone` varchar(64) NULL,
   `password` varchar(64) NULL,
   `avatar` varchar(64) NULL)

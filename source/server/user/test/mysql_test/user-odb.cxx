@@ -110,11 +110,11 @@ namespace odb
       grew = true;
     }
 
-    // _desrciption
+    // _description
     //
     if (t[3UL])
     {
-      i._desrciption_value.capacity (i._desrciption_size);
+      i._description_value.capacity (i._description_size);
       grew = true;
     }
 
@@ -187,14 +187,14 @@ namespace odb
     b[n].is_null = &i._nickname_null;
     n++;
 
-    // _desrciption
+    // _description
     //
     b[n].buffer_type = MYSQL_TYPE_STRING;
-    b[n].buffer = i._desrciption_value.data ();
+    b[n].buffer = i._description_value.data ();
     b[n].buffer_length = static_cast<unsigned long> (
-      i._desrciption_value.capacity ());
-    b[n].length = &i._desrciption_size;
-    b[n].is_null = &i._desrciption_null;
+      i._description_value.capacity ());
+    b[n].length = &i._description_size;
+    b[n].is_null = &i._description_null;
     n++;
 
     // _phone
@@ -308,25 +308,25 @@ namespace odb
       grew = grew || (cap != i._nickname_value.capacity ());
     }
 
-    // _desrciption
+    // _description
     //
     {
       ::odb::nullable< ::std::basic_string< char > > const& v =
-        o._desrciption;
+        o._description;
 
       bool is_null (true);
       std::size_t size (0);
-      std::size_t cap (i._desrciption_value.capacity ());
+      std::size_t cap (i._description_value.capacity ());
       mysql::value_traits<
           ::odb::nullable< ::std::basic_string< char > >,
           mysql::id_string >::set_image (
-        i._desrciption_value,
+        i._description_value,
         size,
         is_null,
         v);
-      i._desrciption_null = is_null;
-      i._desrciption_size = static_cast<unsigned long> (size);
-      grew = grew || (cap != i._desrciption_value.capacity ());
+      i._description_null = is_null;
+      i._description_size = static_cast<unsigned long> (size);
+      grew = grew || (cap != i._description_value.capacity ());
     }
 
     // _phone
@@ -448,19 +448,19 @@ namespace odb
         i._nickname_null);
     }
 
-    // _desrciption
+    // _description
     //
     {
       ::odb::nullable< ::std::basic_string< char > >& v =
-        o._desrciption;
+        o._description;
 
       mysql::value_traits<
           ::odb::nullable< ::std::basic_string< char > >,
           mysql::id_string >::set_value (
         v,
-        i._desrciption_value,
-        i._desrciption_size,
-        i._desrciption_null);
+        i._description_value,
+        i._description_size,
+        i._description_null);
     }
 
     // _phone
@@ -527,7 +527,7 @@ namespace odb
   "(`id`, "
   "`user_id`, "
   "`nickname`, "
-  "`desrciption`, "
+  "`description`, "
   "`phone`, "
   "`password`, "
   "`avatar`) "
@@ -539,7 +539,7 @@ namespace odb
   "`user`.`id`, "
   "`user`.`user_id`, "
   "`user`.`nickname`, "
-  "`user`.`desrciption`, "
+  "`user`.`description`, "
   "`user`.`phone`, "
   "`user`.`password`, "
   "`user`.`avatar` "
@@ -551,7 +551,7 @@ namespace odb
   "SET "
   "`user_id`=?, "
   "`nickname`=?, "
-  "`desrciption`=?, "
+  "`description`=?, "
   "`phone`=?, "
   "`password`=?, "
   "`avatar`=? "
@@ -566,7 +566,7 @@ namespace odb
   "`user`.`id`, "
   "`user`.`user_id`, "
   "`user`.`nickname`, "
-  "`user`.`desrciption`, "
+  "`user`.`description`, "
   "`user`.`phone`, "
   "`user`.`password`, "
   "`user`.`avatar` "

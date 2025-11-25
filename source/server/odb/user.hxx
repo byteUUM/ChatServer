@@ -26,8 +26,8 @@ namespace bite_im
         odb::nullable<std::string> nickname(){return _nickname;}
         void nickname(std::string val){_nickname = val;}
 
-        odb::nullable<std::string> desrciption(){return _desrciption;}
-        void desrciption(std::string val){_desrciption = val;}
+        odb::nullable<std::string> description(){return _description;}
+        void description(std::string val){_description = val;}
 
         odb::nullable<std::string> phone(){return _phone;}
         void phone(std::string val){_phone = val;}
@@ -49,7 +49,7 @@ namespace bite_im
         #pragma db type("varchar(64)") index unique
         odb::nullable<std::string> _nickname;
 
-        odb::nullable<std::string> _desrciption;
+        odb::nullable<std::string> _description;
 
         #pragma db type("varchar(64)")
         odb::nullable<std::string> _phone;
@@ -61,3 +61,4 @@ namespace bite_im
         odb::nullable<std::string> _avatar;
     };
 }
+//odb -d mysql --generate-query --generate-schema --profile boost/date-time /home/qsy/ChatServer/source/server/odb/user.hxx
