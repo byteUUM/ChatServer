@@ -77,8 +77,8 @@ int main(int argc, char *argv[])
 
     auto client = bite_im::RedisClientFactory::create(FLAGS_ip, FLAGS_port, FLAGS_db, FLAGS_keep_alive);
 
-    session_test(client);
-    //status_test(client);
+    //session_test(client);
+    status_test(client);
     //code_test(client);
     return 0;
 }
