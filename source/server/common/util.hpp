@@ -27,6 +27,16 @@ namespace bite_im
         ss<<std::setw(4)<<std::setfill('0')<<std::hex<<tmp;
         return ss.str();
     }
+    std::string vcode()
+    {
+        std::random_device rd;
+        std::mt19937 generator(rd());
+        std::uniform_int_distribution<int> distribution(1000, 9999);
+
+        int ret = distribution(generator);
+
+        return ret.to_string();
+    }
     bool readFile(const std::string& filename, std::string& body)
     {
         std::ifstream ifs(filename, std::ios::binary|std::ios::in);
