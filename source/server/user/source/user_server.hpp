@@ -173,13 +173,6 @@ namespace bite_im
                             ::google::protobuf::Closure* done) override final
         {
             brpc::ClosureGuard rpc_guard(done);
-        }
-        virtual void PhoneLogin(::google::protobuf::RpcController* controller,
-                            const ::bite_im::PhoneLoginReq* request,
-                            ::bite_im::PhoneLoginRsp* response,
-                            ::google::protobuf::Closure* done) override final
-        {
-            brpc::ClosureGuard rpc_guard(done);
             std::string phone = request->phone();
             std::string code = request->verify_code();
             std::string code_id = request->verify_code_id();
@@ -227,6 +220,63 @@ namespace bite_im
                 return err_response(request->request_id(),"索引创建失败");
             }
             response->set_request_id(rid);
+            response->set_success(true);
+        }
+        virtual void PhoneLogin(::google::protobuf::RpcController* controller,
+                            const ::bite_im::PhoneLoginReq* request,
+                            ::bite_im::PhoneLoginRsp* response,
+                            ::google::protobuf::Closure* done) override final
+        {
+            brpc::ClosureGuard rpc_guard(done);
+                        const ::bite_im::PhoneLoginReq* request,
+            ::bite_im::PhoneLoginRsp* response,
+            ::google::protobuf::Closure* done){
+            LOG_DEBUG("收到手机号登录请求！");
+            brpc::ClosureGuard rpc_guard(done);
+            auto err_response = [this, response](const std::string &rid, 
+                const std::string &errmsg) -> void {
+                response->set_request_id(rid);
+                response->set_success(false);
+                response->set_errmsg(errmsg);
+                return;
+            };
+            // 1. 从请求中取出手机号码和验证码 ID，以及验证码。
+            std::string phone = request->phone_number();
+            std::string code_id = request->verify_code_id();
+            std::string code = request->verify_code();
+            // 2. 检查注册手机号码是否合法
+            bool ret = phone_check(phone);
+            if (ret == false) {
+                LOG_ERROR("{} - 手机号码格式错误 - {}！", request->request_id(), phone);
+                return err_response(request->request_id(), "手机号码格式错误!");
+            }
+            // 3. 根据手机号从数据数据进行用户信息查询，判断用用户是否存在
+            auto user = _mysql_user->select_by_phone(phone);
+            if (!user) {
+                LOG_ERROR("{} - 该手机号未注册用户 - {}！", request->request_id(), phone);
+                return err_response(request->request_id(), "该手机号未注册用户!");
+            }
+            // 4. 从 redis 数据库中进行验证码 ID-验证码一致性匹配
+            auto vcode = _redis_codes->code(code_id);
+            if (vcode != code) {
+                LOG_ERROR("{} - 验证码错误 - {}-{}！", request->request_id(), code_id, code);
+                return err_response(request->request_id(), "验证码错误!");
+            }
+            _redis_codes->remove(code_id);
+            // 5. 根据 redis 中的登录标记信息是否存在判断用户是否已经登录。
+            ret = _redis_status->exists(user->user_id());
+            if (ret == true) {
+                LOG_ERROR("{} - 用户已在其他地方登录 - {}！", request->request_id(), phone);
+                return err_response(request->request_id(), "用户已在其他地方登录!");
+            }
+            //4. 构造会话 ID，生成会话键值对，向 redis 中添加会话信息以及登录标记信息
+            std::string ssid = uuid();
+            _redis_session->append(ssid, user->user_id());
+            //5. 添加用户登录信息
+            _redis_status->append(user->user_id());
+            // 7. 组织响应，返回生成的会话 ID
+            response->set_request_id(request->request_id());
+            response->set_login_session_id(ssid);
             response->set_success(true);
         }
         virtual void GetUserInfo(::google::protobuf::RpcController* controller,
