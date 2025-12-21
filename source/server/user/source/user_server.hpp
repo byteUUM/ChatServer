@@ -335,9 +335,6 @@ namespace bite_im
     class UserServer
     {
     public:
-    // UserServer::ptr server = std::make_shared<UserServer>(
-    //             _service_discoverer, _registry_client,
-    //             _es_client, _mysql_client, _redis_client, _rpc_server);
         UserServer(
             const std::string &service_discoverer,
             const std::string& registry_client,
