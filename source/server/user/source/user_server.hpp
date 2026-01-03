@@ -286,12 +286,74 @@ namespace bite_im
         {
             brpc::ClosureGuard rpc_guard(done);
         }
-        virtual void GetMultiUserInfo(::google::protobuf::RpcController* controller,
-                            const ::bite_im::GetMultiUserInfoReq* request,
-                            ::bite_im::GetMultiUserInfoRsp* response,
-                            ::google::protobuf::Closure* done) override final
-        {
+        // virtual void GetMultiUserInfo(::google::protobuf::RpcController* controller,
+        //                     const ::bite_im::GetMultiUserInfoReq* request,
+        //                     ::bite_im::GetMultiUserInfoRsp* response,
+        //                     ::google::protobuf::Closure* done) override final
+        // {
+        //     brpc::ClosureGuard rpc_guard(done);
+        // }
+               virtual void GetMultiUserInfo(::google::protobuf::RpcController* controller,
+            const ::bite_im::GetMultiUserInfoReq* request,
+            ::bite_im::GetMultiUserInfoRsp* response,
+            ::google::protobuf::Closure* done){
+            LOG_DEBUG("收到批量用户信息获取请求！");
             brpc::ClosureGuard rpc_guard(done);
+            //1. 定义错误回调
+            auto err_response = [this, response](const std::string &rid, 
+                const std::string &errmsg) -> void {
+                response->set_request_id(rid);
+                response->set_success(false);
+                response->set_errmsg(errmsg);
+                return;
+            };
+            //2. 从请求中取出用户ID --- 列表
+            std::vector<std::string> uid_lists;
+            for (int i = 0; i < request->users_id_size(); i++) {
+                uid_lists.push_back(request->users_id(i));
+            }
+            //3. 从数据库进行批量用户信息查询
+            auto users = _mysql_user->select_multi_users(uid_lists);
+            if (users.size() != request->users_id_size()) {
+                LOG_ERROR("{} - 从数据库查找的用户信息数量不一致 {}-{}！", 
+                    request->request_id(), request->users_id_size(), users.size());
+                return err_response(request->request_id(), "从数据库查找的用户信息数量不一致!");
+            }
+            //4. 批量从文件管理子服务进行文件下载
+            auto channel = _mm_channels->choose(_file_service_name);
+            if (!channel) {
+                LOG_ERROR("{} - 未找到文件管理子服务节点 - {}！", request->request_id(), _file_service_name);
+                return err_response(request->request_id(), "未找到文件管理子服务节点!");
+            }
+            bite_im::FileService_Stub stub(channel.get());
+            bite_im::GetMultiFileReq req;
+            bite_im::GetMultiFileRsp rsp;
+            req.set_request_id(request->request_id());
+            for (auto &user : users) {
+                if (user.avatar_id().empty()) continue;
+                req.add_file_id_list(user.avatar_id());
+            }
+            brpc::Controller cntl;
+            stub.GetMultiFile(&cntl, &req, &rsp, nullptr);
+            if (cntl.Failed() == true || rsp.success() == false) {
+                LOG_ERROR("{} - 文件子服务调用失败：{} - {}！", request->request_id(), 
+                    _file_service_name, cntl.ErrorText());
+                return err_response(request->request_id(), "文件子服务调用失败!");
+            }
+            //5. 组织响应（）
+            for (auto &user : users) {
+                auto user_map = response->mutable_users_info();//本次请求要响应的用户信息map
+                auto file_map = rsp.mutable_file_data(); //这是批量文件请求响应中的map 
+                UserInfo user_info;
+                user_info.set_user_id(user.user_id());
+                user_info.set_nickname(user.nickname());
+                user_info.set_description(user.description());
+                user_info.set_phone(user.phone());
+                user_info.set_avatar((*file_map)[user.avatar_id()].file_content());
+                (*user_map)[user_info.user_id()] = user_info;
+            }
+            response->set_request_id(request->request_id());
+            response->set_success(true);
         }
         virtual void SetUserAvatar(::google::protobuf::RpcController* controller,
                             const ::bite_im::SetUserAvatarReq* request,
