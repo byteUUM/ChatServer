@@ -35,7 +35,7 @@ namespace bite_im
 
         int ret = distribution(generator);
 
-        return ret.to_string();
+        return std::to_string(ret);
     }
     bool readFile(const std::string& filename, std::string& body)
     {

@@ -1,4 +1,14 @@
 #pragma once
+// 在 dms.hpp 文件开头添加这些行
+#ifdef __has_include
+#   if __has_include(<alibabacloud/core/AlibabaCloud.h>)
+#       include <alibabacloud/core/AlibabaCloud.h>
+#       include <alibabacloud/core/CommonClient.h>
+#       include <alibabacloud/core/CommonRequest.h>
+#   else
+#       error "Please install Alibaba Cloud C++ SDK first: https://github.com/aliyun/aliyun-openapi-cpp-sdk"
+#   endif
+#endif
 #include <cstdlib>
 #include <iostream>
 #include <memory>
@@ -35,7 +45,7 @@ class DMSClient {
             request.setQueryParameter("TemplateParam", param_code);
             auto response = _client->commonResponse(request);
             if (!response.isSuccess()) {
-                LOG_ERROR("短信验证码请求失败：{}", response.error().errorMessage());
+                LOG_ERR("短信验证码请求失败：{}", response.error().errorMessage());
                 return false;
             }
             return true;

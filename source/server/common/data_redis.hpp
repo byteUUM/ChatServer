@@ -28,13 +28,14 @@ namespace bite_im
     class Session
     {
     public:
+        using ptr = std::shared_ptr<Session>;
         // 构造函数，接收Redis客户端
         Session(const std::shared_ptr<sw::redis::Redis>& redis_client)
         :_redis_client(redis_client)
         {}
             
         // 添加会话，将会话ID和用户ID的映射关系存储到Redis中
-        void addend(const std::string& ssid,const std::string& uid)
+        void append(const std::string& ssid,const std::string& uid)
         {
             _redis_client->set(ssid,uid);
         }
@@ -58,6 +59,7 @@ namespace bite_im
     class Status
     {
     public:
+        using ptr = std::shared_ptr<Status>;
         Status(const std::shared_ptr<sw::redis::Redis>& redis_client)
         :_redis_client(redis_client)
         {}
@@ -89,6 +91,7 @@ namespace bite_im
     class Codes
     {
     public:
+        using ptr = std::shared_ptr<Codes>;
         Codes(const std::shared_ptr<sw::redis::Redis>& redis_client)
         :_redis_client(redis_client)
         {}

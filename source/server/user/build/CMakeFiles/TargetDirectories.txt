@@ -1,0 +1,8 @@
+/home/qsy/ChatServer/source/server/user/build/CMakeFiles/user_server.dir
+/home/qsy/ChatServer/source/server/user/build/CMakeFiles/user_client.dir
+/home/qsy/ChatServer/source/server/user/build/CMakeFiles/edit_cache.dir
+/home/qsy/ChatServer/source/server/user/build/CMakeFiles/rebuild_cache.dir
+/home/qsy/ChatServer/source/server/user/build/CMakeFiles/list_install_components.dir
+/home/qsy/ChatServer/source/server/user/build/CMakeFiles/install.dir
+/home/qsy/ChatServer/source/server/user/build/CMakeFiles/install/local.dir
+/home/qsy/ChatServer/source/server/user/build/CMakeFiles/install/strip.dir
