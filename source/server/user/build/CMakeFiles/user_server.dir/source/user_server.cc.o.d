@@ -451,12 +451,14 @@ CMakeFiles/user_server.dir/source/user_server.cc.o: \
  /usr/local/include/butil/debug/address_annotations.h \
  /home/qsy/ChatServer/source/server/user/../common/data_es.hpp \
  /home/qsy/ChatServer/source/server/user/../common/icsearch.hpp \
- /usr/local/include/elasticlient/client.h /usr/local/include/json/json.h \
- /usr/local/include/json/autolink.h /usr/local/include/json/config.h \
- /usr/local/include/json/version.h /usr/local/include/json/value.h \
- /usr/local/include/json/forwards.h /usr/local/include/json/reader.h \
- /usr/local/include/json/features.h /usr/include/c++/11/stack \
- /usr/include/c++/11/bits/stl_stack.h /usr/local/include/json/writer.h \
+ /usr/local/include/elasticlient/client.h \
+ /usr/include/jsoncpp/json/json.h /usr/include/jsoncpp/json/config.h \
+ /usr/include/jsoncpp/json/allocator.h \
+ /usr/include/jsoncpp/json/version.h \
+ /usr/include/jsoncpp/json/json_features.h \
+ /usr/include/jsoncpp/json/forwards.h /usr/include/jsoncpp/json/reader.h \
+ /usr/include/jsoncpp/json/value.h /usr/include/c++/11/stack \
+ /usr/include/c++/11/bits/stl_stack.h /usr/include/jsoncpp/json/writer.h \
  /usr/local/include/cpr/cpr.h /usr/local/include/cpr/api.h \
  /usr/include/c++/11/fstream /usr/include/c++/11/bits/codecvt.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h \
@@ -960,6 +962,35 @@ CMakeFiles/user_server.dir/source/user_server.cc.o: \
  /usr/include/x86_64-linux-gnu/c++/11/bits/opt_random.h \
  /usr/include/c++/11/bits/random.tcc \
  /home/qsy/ChatServer/source/server/user/../common/dms.hpp \
+ /usr/local/include/alibabacloud/core/AlibabaCloud.h \
+ /usr/local/include/alibabacloud/core/CoreExport.h \
+ /usr/local/include/alibabacloud/core/Global.h \
+ /usr/local/include/alibabacloud/core/Config.h \
+ /usr/local/include/alibabacloud/core/CommonRequest.h \
+ /usr/local/include/alibabacloud/core/HttpRequest.h \
+ /usr/local/include/alibabacloud/core/HttpMessage.h \
+ /usr/local/include/alibabacloud/core/Url.h \
+ /usr/local/include/alibabacloud/core/ServiceRequest.h \
+ /usr/local/include/alibabacloud/core/CommonClient.h \
+ /usr/local/include/alibabacloud/core/AsyncCallerContext.h \
+ /usr/local/include/alibabacloud/core/ClientConfiguration.h \
+ /usr/local/include/alibabacloud/core/CredentialsProvider.h \
+ /usr/local/include/alibabacloud/core/Credentials.h \
+ /usr/local/include/alibabacloud/core/NetworkProxy.h \
+ /usr/local/include/alibabacloud/core/Signer.h \
+ /usr/local/include/alibabacloud/core/CommonRequest.h \
+ /usr/local/include/alibabacloud/core/CommonResponse.h \
+ /usr/local/include/alibabacloud/core/CoreClient.h \
+ /usr/local/include/alibabacloud/core/HttpClient.h \
+ /usr/local/include/alibabacloud/core/Error.h \
+ /usr/local/include/alibabacloud/core/HttpRequest.h \
+ /usr/local/include/alibabacloud/core/HttpResponse.h \
+ /usr/local/include/alibabacloud/core/NetworkProxy.h \
+ /usr/local/include/alibabacloud/core/Outcome.h \
+ /usr/local/include/alibabacloud/core/HttpResponse.h \
+ /usr/local/include/alibabacloud/core/Outcome.h \
+ /usr/local/include/alibabacloud/core/Runnable.h \
+ /usr/local/include/alibabacloud/core/CommonResponse.h \
  /home/qsy/ChatServer/source/server/user/../common/channel.hpp \
  /usr/local/include/brpc/channel.h /usr/local/include/brpc/channel_base.h \
  /usr/local/include/brpc/retry_policy.h \

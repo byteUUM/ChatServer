@@ -118,19 +118,19 @@ namespace odb
       grew = true;
     }
 
-    // _phone
+    // _password
     //
     if (t[4UL])
     {
-      i._phone_value.capacity (i._phone_size);
+      i._password_value.capacity (i._password_size);
       grew = true;
     }
 
-    // _password
+    // _phone
     //
     if (t[5UL])
     {
-      i._password_value.capacity (i._password_size);
+      i._phone_value.capacity (i._phone_size);
       grew = true;
     }
 
@@ -197,16 +197,6 @@ namespace odb
     b[n].is_null = &i._description_null;
     n++;
 
-    // _phone
-    //
-    b[n].buffer_type = MYSQL_TYPE_STRING;
-    b[n].buffer = i._phone_value.data ();
-    b[n].buffer_length = static_cast<unsigned long> (
-      i._phone_value.capacity ());
-    b[n].length = &i._phone_size;
-    b[n].is_null = &i._phone_null;
-    n++;
-
     // _password
     //
     b[n].buffer_type = MYSQL_TYPE_STRING;
@@ -215,6 +205,16 @@ namespace odb
       i._password_value.capacity ());
     b[n].length = &i._password_size;
     b[n].is_null = &i._password_null;
+    n++;
+
+    // _phone
+    //
+    b[n].buffer_type = MYSQL_TYPE_STRING;
+    b[n].buffer = i._phone_value.data ();
+    b[n].buffer_length = static_cast<unsigned long> (
+      i._phone_value.capacity ());
+    b[n].length = &i._phone_size;
+    b[n].is_null = &i._phone_null;
     n++;
 
     // _avatar
@@ -329,27 +329,6 @@ namespace odb
       grew = grew || (cap != i._description_value.capacity ());
     }
 
-    // _phone
-    //
-    {
-      ::odb::nullable< ::std::basic_string< char > > const& v =
-        o._phone;
-
-      bool is_null (true);
-      std::size_t size (0);
-      std::size_t cap (i._phone_value.capacity ());
-      mysql::value_traits<
-          ::odb::nullable< ::std::basic_string< char > >,
-          mysql::id_string >::set_image (
-        i._phone_value,
-        size,
-        is_null,
-        v);
-      i._phone_null = is_null;
-      i._phone_size = static_cast<unsigned long> (size);
-      grew = grew || (cap != i._phone_value.capacity ());
-    }
-
     // _password
     //
     {
@@ -369,6 +348,27 @@ namespace odb
       i._password_null = is_null;
       i._password_size = static_cast<unsigned long> (size);
       grew = grew || (cap != i._password_value.capacity ());
+    }
+
+    // _phone
+    //
+    {
+      ::odb::nullable< ::std::basic_string< char > > const& v =
+        o._phone;
+
+      bool is_null (true);
+      std::size_t size (0);
+      std::size_t cap (i._phone_value.capacity ());
+      mysql::value_traits<
+          ::odb::nullable< ::std::basic_string< char > >,
+          mysql::id_string >::set_image (
+        i._phone_value,
+        size,
+        is_null,
+        v);
+      i._phone_null = is_null;
+      i._phone_size = static_cast<unsigned long> (size);
+      grew = grew || (cap != i._phone_value.capacity ());
     }
 
     // _avatar
@@ -463,21 +463,6 @@ namespace odb
         i._description_null);
     }
 
-    // _phone
-    //
-    {
-      ::odb::nullable< ::std::basic_string< char > >& v =
-        o._phone;
-
-      mysql::value_traits<
-          ::odb::nullable< ::std::basic_string< char > >,
-          mysql::id_string >::set_value (
-        v,
-        i._phone_value,
-        i._phone_size,
-        i._phone_null);
-    }
-
     // _password
     //
     {
@@ -491,6 +476,21 @@ namespace odb
         i._password_value,
         i._password_size,
         i._password_null);
+    }
+
+    // _phone
+    //
+    {
+      ::odb::nullable< ::std::basic_string< char > >& v =
+        o._phone;
+
+      mysql::value_traits<
+          ::odb::nullable< ::std::basic_string< char > >,
+          mysql::id_string >::set_value (
+        v,
+        i._phone_value,
+        i._phone_size,
+        i._phone_null);
     }
 
     // _avatar
@@ -528,8 +528,8 @@ namespace odb
   "`user_id`, "
   "`nickname`, "
   "`description`, "
-  "`phone`, "
   "`password`, "
+  "`phone`, "
   "`avatar`) "
   "VALUES "
   "(?, ?, ?, ?, ?, ?, ?)";
@@ -540,8 +540,8 @@ namespace odb
   "`user`.`user_id`, "
   "`user`.`nickname`, "
   "`user`.`description`, "
-  "`user`.`phone`, "
   "`user`.`password`, "
+  "`user`.`phone`, "
   "`user`.`avatar` "
   "FROM `user` "
   "WHERE `user`.`id`=?";
@@ -552,8 +552,8 @@ namespace odb
   "`user_id`=?, "
   "`nickname`=?, "
   "`description`=?, "
-  "`phone`=?, "
   "`password`=?, "
+  "`phone`=?, "
   "`avatar`=? "
   "WHERE `id`=?";
 
@@ -567,8 +567,8 @@ namespace odb
   "`user`.`user_id`, "
   "`user`.`nickname`, "
   "`user`.`description`, "
-  "`user`.`phone`, "
   "`user`.`password`, "
+  "`user`.`phone`, "
   "`user`.`avatar` "
   "FROM `user`";
 

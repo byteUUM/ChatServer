@@ -173,6 +173,11 @@ user_server: CMakeFiles/user_server.dir/file.pb.cc.o
 user_server: CMakeFiles/user_server.dir/user-odb.cxx.o
 user_server: CMakeFiles/user_server.dir/build.make
 user_server: /usr/local/lib/libprotobuf.so.31
+user_server: /usr/local/lib/libjsoncpp.so.19
+user_server: /usr/local/lib/libcore.a
+user_server: /usr/local/lib/libprotobuf.so.31
+user_server: /usr/local/lib/libjsoncpp.so.19
+user_server: /usr/local/lib/libcore.a
 user_server: CMakeFiles/user_server.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/qsy/ChatServer/source/server/user/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable user_server"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/user_server.dir/link.txt --verbose=$(VERBOSE)

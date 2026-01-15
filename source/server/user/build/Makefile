@@ -265,29 +265,29 @@ source/user_server.cc.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/user_server.dir/build.make CMakeFiles/user_server.dir/source/user_server.cc.s
 .PHONY : source/user_server.cc.s
 
-test/user.pb.o: test/user.pb.cc.o
-.PHONY : test/user.pb.o
+test/user_client.o: test/user_client.cpp.o
+.PHONY : test/user_client.o
 
 # target to build an object file
-test/user.pb.cc.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/user_client.dir/build.make CMakeFiles/user_client.dir/test/user.pb.cc.o
-.PHONY : test/user.pb.cc.o
+test/user_client.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/user_client.dir/build.make CMakeFiles/user_client.dir/test/user_client.cpp.o
+.PHONY : test/user_client.cpp.o
 
-test/user.pb.i: test/user.pb.cc.i
-.PHONY : test/user.pb.i
+test/user_client.i: test/user_client.cpp.i
+.PHONY : test/user_client.i
 
 # target to preprocess a source file
-test/user.pb.cc.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/user_client.dir/build.make CMakeFiles/user_client.dir/test/user.pb.cc.i
-.PHONY : test/user.pb.cc.i
+test/user_client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/user_client.dir/build.make CMakeFiles/user_client.dir/test/user_client.cpp.i
+.PHONY : test/user_client.cpp.i
 
-test/user.pb.s: test/user.pb.cc.s
-.PHONY : test/user.pb.s
+test/user_client.s: test/user_client.cpp.s
+.PHONY : test/user_client.s
 
 # target to generate assembly for a file
-test/user.pb.cc.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/user_client.dir/build.make CMakeFiles/user_client.dir/test/user.pb.cc.s
-.PHONY : test/user.pb.cc.s
+test/user_client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/user_client.dir/build.make CMakeFiles/user_client.dir/test/user_client.cpp.s
+.PHONY : test/user_client.cpp.s
 
 user-odb.o: user-odb.cxx.o
 .PHONY : user-odb.o
@@ -363,9 +363,9 @@ help:
 	@echo "... source/user_server.o"
 	@echo "... source/user_server.i"
 	@echo "... source/user_server.s"
-	@echo "... test/user.pb.o"
-	@echo "... test/user.pb.i"
-	@echo "... test/user.pb.s"
+	@echo "... test/user_client.o"
+	@echo "... test/user_client.i"
+	@echo "... test/user_client.s"
 	@echo "... user-odb.o"
 	@echo "... user-odb.i"
 	@echo "... user-odb.s"

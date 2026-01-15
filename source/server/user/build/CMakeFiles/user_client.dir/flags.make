@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/qsy/ChatServer/source/server/user/build -I/home/qsy/ChatServer/source/server/user -I/home/qsy/ChatServer/source/server/user/../odb -I/home/qsy/ChatServer/source/server/user/../common -I/home/qsy/ChatServer/source/server/user/../third
+CXX_INCLUDES = -I/home/qsy/ChatServer/source/server/user/build -I/home/qsy/ChatServer/source/server/user -I/home/qsy/ChatServer/source/server/user/../odb -I/home/qsy/ChatServer/source/server/user/../common -I/home/qsy/ChatServer/source/server/user/../third -I/usr/include/jsoncpp
 
 CXX_FLAGS =  -g
 

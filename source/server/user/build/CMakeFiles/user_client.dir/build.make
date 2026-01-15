@@ -81,19 +81,19 @@ file.pb.cc: /home/qsy/ChatServer/source/server/proto/file.proto
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/qsy/ChatServer/source/server/user/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) /home/qsy/ChatServer/source/server/user/build/file.pb.cc
 	protoc --cpp_out=/home/qsy/ChatServer/source/server/user/build -I /home/qsy/ChatServer/source/server/user/../proto /home/qsy/ChatServer/source/server/user/../proto/file.proto
 
-CMakeFiles/user_client.dir/test/user.pb.cc.o: CMakeFiles/user_client.dir/flags.make
-CMakeFiles/user_client.dir/test/user.pb.cc.o: ../test/user.pb.cc
-CMakeFiles/user_client.dir/test/user.pb.cc.o: CMakeFiles/user_client.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/qsy/ChatServer/source/server/user/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/user_client.dir/test/user.pb.cc.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/user_client.dir/test/user.pb.cc.o -MF CMakeFiles/user_client.dir/test/user.pb.cc.o.d -o CMakeFiles/user_client.dir/test/user.pb.cc.o -c /home/qsy/ChatServer/source/server/user/test/user.pb.cc
+CMakeFiles/user_client.dir/test/user_client.cpp.o: CMakeFiles/user_client.dir/flags.make
+CMakeFiles/user_client.dir/test/user_client.cpp.o: ../test/user_client.cpp
+CMakeFiles/user_client.dir/test/user_client.cpp.o: CMakeFiles/user_client.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/qsy/ChatServer/source/server/user/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/user_client.dir/test/user_client.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/user_client.dir/test/user_client.cpp.o -MF CMakeFiles/user_client.dir/test/user_client.cpp.o.d -o CMakeFiles/user_client.dir/test/user_client.cpp.o -c /home/qsy/ChatServer/source/server/user/test/user_client.cpp
 
-CMakeFiles/user_client.dir/test/user.pb.cc.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/user_client.dir/test/user.pb.cc.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qsy/ChatServer/source/server/user/test/user.pb.cc > CMakeFiles/user_client.dir/test/user.pb.cc.i
+CMakeFiles/user_client.dir/test/user_client.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/user_client.dir/test/user_client.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/qsy/ChatServer/source/server/user/test/user_client.cpp > CMakeFiles/user_client.dir/test/user_client.cpp.i
 
-CMakeFiles/user_client.dir/test/user.pb.cc.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/user_client.dir/test/user.pb.cc.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qsy/ChatServer/source/server/user/test/user.pb.cc -o CMakeFiles/user_client.dir/test/user.pb.cc.s
+CMakeFiles/user_client.dir/test/user_client.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/user_client.dir/test/user_client.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/qsy/ChatServer/source/server/user/test/user_client.cpp -o CMakeFiles/user_client.dir/test/user_client.cpp.s
 
 CMakeFiles/user_client.dir/base.pb.cc.o: CMakeFiles/user_client.dir/flags.make
 CMakeFiles/user_client.dir/base.pb.cc.o: base.pb.cc
@@ -139,7 +139,7 @@ CMakeFiles/user_client.dir/file.pb.cc.s: cmake_force
 
 # Object files for target user_client
 user_client_OBJECTS = \
-"CMakeFiles/user_client.dir/test/user.pb.cc.o" \
+"CMakeFiles/user_client.dir/test/user_client.cpp.o" \
 "CMakeFiles/user_client.dir/base.pb.cc.o" \
 "CMakeFiles/user_client.dir/user.pb.cc.o" \
 "CMakeFiles/user_client.dir/file.pb.cc.o"
@@ -147,7 +147,7 @@ user_client_OBJECTS = \
 # External object files for target user_client
 user_client_EXTERNAL_OBJECTS =
 
-user_client: CMakeFiles/user_client.dir/test/user.pb.cc.o
+user_client: CMakeFiles/user_client.dir/test/user_client.cpp.o
 user_client: CMakeFiles/user_client.dir/base.pb.cc.o
 user_client: CMakeFiles/user_client.dir/user.pb.cc.o
 user_client: CMakeFiles/user_client.dir/file.pb.cc.o

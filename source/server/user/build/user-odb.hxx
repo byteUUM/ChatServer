@@ -153,18 +153,6 @@ namespace odb
 
     static const description_type_ description;
 
-    // phone
-    //
-    typedef
-    mysql::query_column<
-      mysql::value_traits<
-        ::std::basic_string< char >,
-        mysql::id_string >::query_type,
-      mysql::id_string >
-    phone_type_;
-
-    static const phone_type_ phone;
-
     // password
     //
     typedef
@@ -176,6 +164,18 @@ namespace odb
     password_type_;
 
     static const password_type_ password;
+
+    // phone
+    //
+    typedef
+    mysql::query_column<
+      mysql::value_traits<
+        ::std::basic_string< char >,
+        mysql::id_string >::query_type,
+      mysql::id_string >
+    phone_type_;
+
+    static const phone_type_ phone;
 
     // avatar
     //
@@ -211,14 +211,14 @@ namespace odb
   description (A::table_name, "`description`", 0);
 
   template <typename A>
-  const typename query_columns< ::bite_im::User, id_mysql, A >::phone_type_
-  query_columns< ::bite_im::User, id_mysql, A >::
-  phone (A::table_name, "`phone`", 0);
-
-  template <typename A>
   const typename query_columns< ::bite_im::User, id_mysql, A >::password_type_
   query_columns< ::bite_im::User, id_mysql, A >::
   password (A::table_name, "`password`", 0);
+
+  template <typename A>
+  const typename query_columns< ::bite_im::User, id_mysql, A >::phone_type_
+  query_columns< ::bite_im::User, id_mysql, A >::
+  phone (A::table_name, "`phone`", 0);
 
   template <typename A>
   const typename query_columns< ::bite_im::User, id_mysql, A >::avatar_type_
@@ -269,17 +269,17 @@ namespace odb
       unsigned long _description_size;
       my_bool _description_null;
 
-      // _phone
-      //
-      details::buffer _phone_value;
-      unsigned long _phone_size;
-      my_bool _phone_null;
-
       // _password
       //
       details::buffer _password_value;
       unsigned long _password_size;
       my_bool _password_null;
+
+      // _phone
+      //
+      details::buffer _phone_value;
+      unsigned long _phone_size;
+      my_bool _phone_null;
 
       // _avatar
       //

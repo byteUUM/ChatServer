@@ -1,6 +1,6 @@
 #include "etcd.hpp"
 #include "channel.hpp"
-#include "utils.hpp"
+#include "util.hpp"
 #include <gflags/gflags.h>
 #include <gtest/gtest.h>
 #include <thread>

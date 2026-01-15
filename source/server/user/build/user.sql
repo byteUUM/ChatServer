@@ -9,8 +9,8 @@ CREATE TABLE `user` (
   `user_id` varchar(64) NOT NULL,
   `nickname` varchar(64) NULL,
   `description` TEXT NULL,
-  `phone` varchar(64) NULL,
   `password` varchar(64) NULL,
+  `phone` varchar(64) NULL,
   `avatar` varchar(64) NULL)
  ENGINE=InnoDB;
 
@@ -20,6 +20,6 @@ CREATE UNIQUE INDEX `user_id_i`
 CREATE UNIQUE INDEX `nickname_i`
   ON `user` (`nickname`);
 
-CREATE UNIQUE INDEX `password_i`
-  ON `user` (`password`);
+CREATE UNIQUE INDEX `phone_i`
+  ON `user` (`phone`);
 

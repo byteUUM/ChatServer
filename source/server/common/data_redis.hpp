@@ -65,7 +65,7 @@ namespace bite_im
         {}
             
         // 添加用户状态，将用户ID标记为在线状态
-        void addend(const std::string& uid)
+        void append(const std::string& uid)
         {
             _redis_client->set(uid,"");
         }
@@ -97,7 +97,7 @@ namespace bite_im
         {}
             
         // 添加验证码，将验证码ID和验证码内容存储到Redis中，默认有效期为60秒
-        void addend(const std::string& cid,const std::string& code,
+        void append(const std::string& cid,const std::string& code,
             std::chrono::milliseconds t = std::chrono::milliseconds(60000))
         {
             _redis_client->set(cid,code,t);
