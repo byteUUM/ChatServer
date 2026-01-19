@@ -1,5 +1,0 @@
-# Hashes of file build rules.
-c196f5a6ff4233486ee09b9c8acc820d base.pb.cc
-21ef4a71e7c6b93a098735e0b54dc9f8 file.pb.cc
-4989d5c16bfa32cc1a77bf4f74b61927 user-odb.cxx
-d5232201c4c6479b076c253a62878c93 user.pb.cc
