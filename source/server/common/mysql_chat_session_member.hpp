@@ -15,7 +15,7 @@ class ChatSessionMemeberTable {
                 _db->persist(csm);
                 trans.commit();
             }catch (std::exception &e) {
-                LOG_ERROR("新增单会话成员失败 {}-{}:{}！", 
+                LOG_ERR("新增单会话成员失败 {}-{}:{}！", 
                     csm.session_id(), csm.user_id(), e.what());
                 return false;
             }
@@ -29,7 +29,7 @@ class ChatSessionMemeberTable {
                 }
                 trans.commit();
             }catch (std::exception &e) {
-                LOG_ERROR("新增多会话成员失败 {}-{}:{}！", 
+                LOG_ERR("新增多会话成员失败 {}-{}:{}！", 
                     csm_lists[0].session_id(), csm_lists.size(), e.what());
                 return false;
             }
@@ -45,7 +45,7 @@ class ChatSessionMemeberTable {
                     query::user_id == csm.user_id());
                 trans.commit();
             }catch (std::exception &e) {
-                LOG_ERROR("删除单会话成员失败 {}-{}:{}！", 
+                LOG_ERR("删除单会话成员失败 {}-{}:{}！", 
                     csm.session_id(), csm.user_id(), e.what());
                 return false;
             }
@@ -60,7 +60,7 @@ class ChatSessionMemeberTable {
                 _db->erase_query<ChatSessionMember>(query::session_id == ssid);
                 trans.commit();
             }catch (std::exception &e) {
-                LOG_ERROR("删除会话所有成员失败 {}:{}！", ssid, e.what());
+                LOG_ERR("删除会话所有成员失败 {}:{}！", ssid, e.what());
                 return false;
             }
             return true;
@@ -77,7 +77,7 @@ class ChatSessionMemeberTable {
                 }
                 trans.commit();
             }catch (std::exception &e) {
-                LOG_ERROR("获取会话成员失败:{}-{}！", ssid, e.what());
+                LOG_ERR("获取会话成员失败:{}-{}！", ssid, e.what());
             }
             return res;
         }
