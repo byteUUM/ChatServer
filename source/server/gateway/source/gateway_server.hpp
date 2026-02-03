@@ -17,7 +17,6 @@
 
 #include "httplib.h"
 
-
 namespace bite_im{
     #define GET_PHONE_VERIFY_CODE   "/service/user/get_phone_verify_code"
     #define USERNAME_REGISTER       "/service/user/username_register"
