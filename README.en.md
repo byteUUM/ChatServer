@@ -1,4 +1,4 @@
-# bite_im — Instant Messaging System
+# Instant Messaging System
 
 A high-performance, distributed instant messaging backend built in **C++**, following a microservices architecture. The system supports real-time messaging, friend management, file/image/voice transfers, and speech recognition, deployed via Docker Compose.
 
